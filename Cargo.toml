@@ -1,0 +1,57 @@
+[package]
+name = "laravel-mollie"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Mollie API client for Laravel Rust (payments, refunds, customers, mandates, subscriptions, orders, settlements, webhooks with signature checks, Mollie Connect OAuth), counterpart of mollie/laravel-mollie"
+repository = "https://github.com/ozkanozcan/laravel-mollie-rust"
+documentation = "https://docs.rs/laravel-mollie"
+readme = "README.md"
+keywords = ["laravel", "mollie", "payments", "ozsuite"]
+categories = ["api-bindings", "web-programming"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[lib]
+name = "laravel_mollie"
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, webhook handler and the setup command.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time", "sync"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "checkout"
+
+[[example]]
+name = "laravel_webhook"
+required-features = ["laravel"]
