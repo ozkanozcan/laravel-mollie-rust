@@ -11,7 +11,7 @@ The PHP package wraps `mollie/mollie-api-php`; this crate ports both layers, so 
 configuration reads the same `MOLLIE_*` variables. A community package, not an official Laravel package, and not
 affiliated with or endorsed by Mollie B.V.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is in beta and its API may change before 1.0. All framework
 > code lives in the `integration` module behind the `laravel` feature. The Mollie client does not depend on the framework.
 
 ## Installation
